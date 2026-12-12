@@ -379,23 +379,27 @@ export class GameRenderer {
       ctx.restore();
     }
 
-    // Ingame Items (Tomato, Battery, Apple, Shard)
+    // Ingame Items (Star Melon, Battery, Apple, Shard)
     for (const it of items) {
       ctx.save();
-      if (it.type === 'tomato') {
-        // Maxim Tomato
-        ctx.fillStyle = '#e74c3c';
+      if (it.type === 'melon') {
+        // Star Melon (full heal): striped melon with a star mark
+        ctx.fillStyle = '#4ade80';
         ctx.beginPath();
         ctx.arc(it.x, it.y, 10, 0, Math.PI * 2);
         ctx.fill();
-        // Green stem
-        ctx.fillStyle = '#2ecc71';
-        ctx.fillRect(it.x - 2, it.y - 12, 4, 4);
-        // Letter 'M'
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 9px "Press Start 2P", sans-serif';
+        ctx.strokeStyle = '#15803d';
+        ctx.lineWidth = 2;
+        for (const dx of [-5, 0, 5]) {
+          ctx.beginPath();
+          ctx.moveTo(it.x + dx, it.y - 9);
+          ctx.quadraticCurveTo(it.x + dx * 1.6, it.y, it.x + dx, it.y + 9);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#fef08a';
+        ctx.font = 'bold 9px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('M', it.x, it.y + 4);
+        ctx.fillText('✦', it.x, it.y + 4);
       } else if (it.type === 'battery') {
         // Battery pickup
         ctx.fillStyle = '#2ecc71';
@@ -472,6 +476,71 @@ export class GameRenderer {
     ctx.restore();
   }
 
+  // Draw a light-spirit wisp (original design): teardrop flame body, crystal core, no feet
+  private drawWisp(
+    ctx: CanvasRenderingContext2D,
+    r: number,
+    facing: 1 | -1,
+    body: string,
+    glow: string,
+    opts: { full?: boolean; inhaling?: boolean; floating?: boolean; t: number }
+  ) {
+    const sway = Math.sin(opts.t * 0.15) * r * 0.25;
+    const w = opts.full ? r * 1.15 : r;
+
+    // Soft glow
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(0, 2, r * 1.35, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Teardrop body with swaying flame tip
+    ctx.fillStyle = body;
+    ctx.beginPath();
+    ctx.moveTo(sway, -r * 1.7);
+    ctx.quadraticCurveTo(w * 1.1, -r * 0.4, w, r * 0.35);
+    ctx.arc(0, r * 0.35, w, 0, Math.PI);
+    ctx.quadraticCurveTo(-w * 1.1, -r * 0.4, sway, -r * 1.7);
+    ctx.fill();
+
+    // Crystal core
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.beginPath();
+    ctx.moveTo(0, r * 0.15);
+    ctx.lineTo(r * 0.28, r * 0.55);
+    ctx.lineTo(0, r * 0.95);
+    ctx.lineTo(-r * 0.28, r * 0.55);
+    ctx.closePath();
+    ctx.fill();
+
+    // Eyes (looking toward facing)
+    ctx.fillStyle = '#1e1b4b';
+    const ex = facing * r * 0.3;
+    ctx.fillRect(ex - r * 0.35, -r * 0.35, r * 0.18, r * 0.42);
+    ctx.fillRect(ex + r * 0.15, -r * 0.35, r * 0.18, r * 0.42);
+
+    // Mouth
+    if (opts.inhaling) {
+      ctx.fillStyle = '#1e1b4b';
+      ctx.beginPath();
+      ctx.arc(facing * r * 0.75, r * 0.05, r * 0.3, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (opts.full) {
+      ctx.fillStyle = '#1e1b4b';
+      ctx.fillRect(ex - r * 0.1, r * 0.05, r * 0.3, 1.5);
+    }
+
+    // Light petals when floating
+    if (opts.floating) {
+      const flap = Math.sin(opts.t * 0.6) * 0.5;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+      ctx.beginPath();
+      ctx.ellipse(-w - 3, -2, 6, 2.5, -0.6 + flap, 0, Math.PI * 2);
+      ctx.ellipse(w + 3, -2, 6, 2.5, 0.6 - flap, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
   private renderPlayer(ctx: CanvasRenderingContext2D, p: PlayerEntity) {
     ctx.save();
     if (p.invulnerableTimer > 0 && Math.floor(p.invulnerableTimer / 4) % 2 === 1) {
@@ -482,86 +551,31 @@ export class GameRenderer {
     ctx.translate(p.x, p.y);
     ctx.scale(p.squishX, p.squishY);
 
-    const isFull = p.mouthFull !== null;
-    const r = p.r;
+    this.drawWisp(ctx, p.r, p.facing, '#a78bfa', 'rgba(167, 139, 250, 0.25)', {
+      full: p.mouthFull !== null,
+      inhaling: p.isInhaling,
+      floating: p.isFloating,
+      t: Date.now() / 16,
+    });
 
-    // Body
-    ctx.fillStyle = isFull ? '#ff9db6' : '#ff7aa2';
-    ctx.beginPath();
-    ctx.arc(0, 0, r, 0, Math.PI * 2);
-    ctx.fill();
+    // Ability rune
+    this.renderAbilityHat(ctx, p.ability, p.facing, p.r);
 
-    // Blush cheeks
-    ctx.fillStyle = '#ff4d79';
-    ctx.beginPath();
-    ctx.arc(p.facing === 1 ? -4 : 4, 3, 3, 0, Math.PI * 2);
-    ctx.arc(p.facing === 1 ? 8 : -8, 3, 3, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Eyes
-    ctx.fillStyle = '#1e272e';
-    const eyeX = p.facing === 1 ? 4 : -7;
-    ctx.beginPath();
-    ctx.ellipse(eyeX, -3, 2, 4.5, 0, 0, Math.PI * 2);
-    ctx.fill();
-    // Eye shine
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.arc(eyeX, -5, 1.2, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Mouth / Cheeks
-    if (isFull) {
-      // Puffed stuffed cheeks
-      ctx.fillStyle = '#c44569';
-      ctx.beginPath();
-      ctx.arc(p.facing === 1 ? 6 : -6, 2, 3, 0, Math.PI);
-      ctx.stroke();
-    } else if (p.isInhaling) {
-      // Big open inhaling mouth
-      ctx.fillStyle = '#591629';
-      ctx.beginPath();
-      ctx.ellipse(p.facing === 1 ? 7 : -7, 1, 4, 6, 0, 0, Math.PI * 2);
-      ctx.fill();
-    } else {
-      // Cute smile
-      ctx.fillStyle = '#c44569';
-      ctx.beginPath();
-      ctx.arc(p.facing === 1 ? 4 : -4, 2, 2.5, 0, Math.PI);
-      ctx.fill();
-    }
-
-    // Cute red feet
-    ctx.fillStyle = '#e84118';
-    const footAnim = Math.sin(p.walkAnimFrame) * 3;
-    ctx.beginPath();
-    ctx.ellipse(-6, r - 1 + footAnim, 5, 3.5, 0, 0, Math.PI * 2);
-    ctx.ellipse(6, r - 1 - footAnim, 5, 3.5, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Flapping arms when floating
-    if (p.isFloating) {
-      ctx.fillStyle = '#ff7aa2';
-      ctx.beginPath();
-      ctx.ellipse(-r, -2, 4, 3, 0.4, 0, Math.PI * 2);
-      ctx.ellipse(r, -2, 4, 3, -0.4, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Ability Hat
-    this.renderAbilityHat(ctx, p.ability, p.facing, r);
-
-    // Cell Phone animation if calling
+    // Echo crystal chime when calling companions
     if (p.phoneCallingTimer > 0) {
-      ctx.fillStyle = '#f1c40f';
-      ctx.fillRect(p.facing === 1 ? 12 : -18, -18, 8, 14);
-      ctx.fillStyle = '#3498db';
-      ctx.fillRect(p.facing === 1 ? 13 : -17, -16, 6, 6);
-      // Ring waves
-      ctx.strokeStyle = '#f1c40f';
+      const cx = p.facing === 1 ? 16 : -16;
+      ctx.fillStyle = '#67e8f9';
+      ctx.beginPath();
+      ctx.moveTo(cx, -26);
+      ctx.lineTo(cx + 5, -18);
+      ctx.lineTo(cx, -10);
+      ctx.lineTo(cx - 5, -18);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#a5f3fc';
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.arc(p.facing === 1 ? 16 : -14, -20, 6, 0, Math.PI * 2);
+      ctx.arc(cx, -18, 9 + (p.phoneCallingTimer % 10), 0, Math.PI * 2);
       ctx.stroke();
     }
 
@@ -581,110 +595,50 @@ export class GameRenderer {
       ctx.stroke();
     }
 
-    let bodyColor = '#f1c40f'; // Yellow
-    if (comp.color === 'green') bodyColor = '#2ecc71';
-    if (comp.color === 'blue') bodyColor = '#3498db';
+    let body = '#fbbf24';
+    let glow = 'rgba(251, 191, 36, 0.25)';
+    if (comp.color === 'green') { body = '#34d399'; glow = 'rgba(52, 211, 153, 0.25)'; }
+    if (comp.color === 'blue') { body = '#60a5fa'; glow = 'rgba(96, 165, 250, 0.25)'; }
+    this.drawWisp(ctx, comp.r, comp.facing, body, glow, { t: Date.now() / 16 + comp.x });
 
-    // Body
-    ctx.fillStyle = bodyColor;
-    ctx.beginPath();
-    ctx.arc(0, 0, comp.r, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Eyes
-    ctx.fillStyle = '#1e272e';
-    const eyeX = comp.facing === 1 ? 4 : -7;
-    ctx.beginPath();
-    ctx.ellipse(eyeX, -3, 2, 4, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Smile
-    ctx.fillStyle = '#b71540';
-    ctx.beginPath();
-    ctx.arc(comp.facing === 1 ? 4 : -4, 2, 2, 0, Math.PI);
-    ctx.fill();
-
-    // Feet
-    ctx.fillStyle = '#d35400';
-    const footAnim = Math.sin(comp.walkAnimFrame) * 3;
-    ctx.beginPath();
-    ctx.ellipse(-6, comp.r - 1 + footAnim, 4.5, 3, 0, 0, Math.PI * 2);
-    ctx.ellipse(6, comp.r - 1 - footAnim, 4.5, 3, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Hat
     this.renderAbilityHat(ctx, comp.ability, comp.facing, comp.r);
 
     // Name tag above head
     ctx.fillStyle = '#ffffff';
     ctx.font = '9px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(comp.name, 0, -comp.r - 8);
+    ctx.fillText(comp.name, 0, -comp.r * 1.7 - 8);
 
     ctx.restore();
   }
 
+  // Floating ability rune above the wisp (original: a glyph orb per power)
   private renderAbilityHat(ctx: CanvasRenderingContext2D, ability: AbilityType, facing: 1 | -1, r: number) {
+    if (ability === 'normal') return;
+    const colors: Record<string, string> = {
+      sword: '#22c55e', fire: '#f97316', hammer: '#a16207', spark: '#facc15', cutter: '#38bdf8',
+    };
+    const y = -r * 1.7 - 6;
+    const x = -facing * r * 0.6;
+    ctx.fillStyle = colors[ability] || '#ffffff';
+    ctx.beginPath();
+    ctx.arc(x, y, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
     if (ability === 'sword') {
-      // Green hero cap
-      ctx.fillStyle = '#2ecc71';
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.7, -r * 0.5);
-      ctx.lineTo(r * 0.7, -r * 0.5);
-      ctx.lineTo(-facing * r * 1.3, -r * 1.5);
-      ctx.closePath();
-      ctx.fill();
-      // Golden buckle
-      ctx.fillStyle = '#f1c40f';
-      ctx.beginPath();
-      ctx.arc(facing * 3, -r * 0.6, 3, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.moveTo(x, y - 3); ctx.lineTo(x, y + 3); ctx.moveTo(x - 2, y + 1); ctx.lineTo(x + 2, y + 1);
     } else if (ability === 'fire') {
-      // Flaming crown
-      ctx.fillStyle = '#e74c3c';
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.8, -r * 0.5);
-      ctx.lineTo(-r * 0.4, -r * 1.5);
-      ctx.lineTo(0, -r * 0.9);
-      ctx.lineTo(r * 0.4, -r * 1.6);
-      ctx.lineTo(r * 0.8, -r * 0.5);
-      ctx.closePath();
-      ctx.fill();
-      // Inner yellow flame
-      ctx.fillStyle = '#f1c40f';
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.4, -r * 0.5);
-      ctx.lineTo(0, -r * 1.2);
-      ctx.lineTo(r * 0.4, -r * 0.5);
-      ctx.closePath();
-      ctx.fill();
+      ctx.moveTo(x - 2, y + 2); ctx.lineTo(x, y - 3); ctx.lineTo(x + 2, y + 2);
     } else if (ability === 'hammer') {
-      // Blue headband
-      ctx.fillStyle = '#3498db';
-      ctx.fillRect(-r, -r * 0.7, r * 2, 5);
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(-facing * (r - 2), -r * 0.5, 3, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.moveTo(x - 3, y - 2); ctx.lineTo(x + 3, y - 2); ctx.moveTo(x, y - 2); ctx.lineTo(x, y + 3);
     } else if (ability === 'spark') {
-      // Spark crown
-      ctx.fillStyle = '#f1c40f';
-      ctx.beginPath();
-      ctx.arc(0, -r * 0.8, 6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 2;
-      ctx.stroke();
+      ctx.moveTo(x - 1, y - 3); ctx.lineTo(x + 1, y); ctx.lineTo(x - 1, y); ctx.lineTo(x + 1, y + 3);
     } else if (ability === 'cutter') {
-      // Golden winged helmet
-      ctx.fillStyle = '#f39c12';
-      ctx.beginPath();
-      ctx.arc(0, -r * 0.6, 7, Math.PI, Math.PI * 2);
-      ctx.fill();
-      // Blade on top
-      ctx.fillStyle = '#ecf0f1';
-      ctx.fillRect(-2, -r * 1.3, 4, 10);
+      ctx.arc(x, y, 2.5, 0.3, Math.PI * 1.7);
     }
+    ctx.stroke();
   }
 
   private renderEnemy(ctx: CanvasRenderingContext2D, e: EnemyEntity) {
@@ -729,29 +683,23 @@ export class GameRenderer {
       ctx.fillRect(-40, -e.r - 18, 80 * (e.hp / e.maxHp), 7);
       ctx.strokeStyle = '#ffffff';
       ctx.strokeRect(-40, -e.r - 18, 80, 7);
-    } else if (e.type === 'waddle') {
-      // Classic cute orange companion enemy
-      ctx.fillStyle = '#e67e22';
+    } else if (e.type === 'pebble') {
+      // Pebble Mite (original): speckled stone shell with stubby legs
+      ctx.fillStyle = '#94a3b8';
       ctx.beginPath();
-      ctx.arc(0, 0, e.r, 0, Math.PI * 2);
+      ctx.ellipse(0, 1, e.r, e.r * 0.85, 0, 0, Math.PI * 2);
       ctx.fill();
-      // Tan face
-      ctx.fillStyle = '#fad390';
-      ctx.beginPath();
-      ctx.arc(e.facing === 1 ? 3 : -3, 0, e.r * 0.7, 0, Math.PI * 2);
-      ctx.fill();
-      // Eyes
-      ctx.fillStyle = '#1e272e';
-      ctx.beginPath();
-      ctx.ellipse(e.facing === 1 ? 4 : -6, -2, 1.5, 3.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      // Feet
-      ctx.fillStyle = '#f39c12';
-      ctx.beginPath();
-      ctx.ellipse(-5, e.r - 1, 4, 3, 0, 0, Math.PI * 2);
-      ctx.ellipse(5, e.r - 1, 4, 3, 0, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (e.type === 'blade_knight') {
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(-e.r * 0.4, -e.r * 0.4, 3, 3);
+      ctx.fillRect(e.r * 0.2, e.r * 0.2, 3, 3);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(e.facing === 1 ? e.r * 0.3 : -e.r * 0.6, -2, 2.5, 3);
+      ctx.fillRect(e.facing === 1 ? e.r * 0.6 : -e.r * 0.3, -2, 2.5, 3);
+      ctx.fillStyle = '#475569';
+      const leg = Math.sin(Date.now() * 0.02) * 2;
+      ctx.fillRect(-e.r * 0.6 + leg, e.r * 0.75, 4, 3);
+      ctx.fillRect(e.r * 0.3 - leg, e.r * 0.75, 4, 3);
+    } else if (e.type === 'thorn_knight') {
       // Armored knight with sword
       ctx.fillStyle = '#27ae60';
       ctx.beginPath();
@@ -773,14 +721,14 @@ export class GameRenderer {
       ctx.beginPath();
       ctx.arc(0, 0, e.r * 0.6, 0, Math.PI * 2);
       ctx.fill();
-    } else if (e.type === 'sparky') {
+    } else if (e.type === 'volt_orb') {
       ctx.fillStyle = '#f1c40f';
       ctx.beginPath();
       ctx.arc(0, 0, e.r, 0, Math.PI * 2);
       ctx.fill();
       ctx.strokeStyle = '#ffffff';
       ctx.stroke();
-    } else if (e.type === 'wood_bonker') {
+    } else if (e.type === 'log_brute') {
       ctx.fillStyle = '#8b5a2b';
       ctx.beginPath();
       ctx.arc(0, 0, e.r, 0, Math.PI * 2);
@@ -788,7 +736,7 @@ export class GameRenderer {
       // Wooden club
       ctx.fillStyle = '#d35400';
       ctx.fillRect(e.facing === 1 ? 10 : -20, -12, 8, 22);
-    } else if (e.type === 'cutter_bird') {
+    } else if (e.type === 'boomer_bird') {
       ctx.fillStyle = '#f39c12';
       ctx.beginPath();
       ctx.arc(0, 0, e.r, 0, Math.PI * 2);

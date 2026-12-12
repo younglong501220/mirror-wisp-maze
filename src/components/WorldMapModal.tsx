@@ -20,7 +20,7 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({ engine, onClose })
             <Compass className="w-5 h-5 text-indigo-400" />
             <div>
               <h2 className="text-base font-bold text-slate-100">
-                鏡之大迷宮全域地圖 (Metroidvania World Map)
+                稜鏡迷宮全域地圖 (Metroidvania World Map)
               </h2>
               <p className="text-xs text-slate-400">
                 探索 8 個異界迷宮領域，尋回散落的 8 塊萬象稜鏡碎片
@@ -78,7 +78,7 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({ engine, onClose })
           <div className="relative w-full h-[380px] bg-slate-900/80 border border-slate-800 rounded-xl p-4 overflow-hidden">
             <div className="absolute top-3 left-4 text-xs font-semibold text-slate-400 flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-pink-500 animate-ping" />
-              <span>粉紅亮點：光靈當前所在房間</span>
+              <span>紫色亮點：光靈當前所在房間</span>
             </div>
 
             {/* Render Rooms by Grid Coordinate */}
@@ -111,7 +111,7 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({ engine, onClose })
                       <div className="flex items-center justify-center gap-1 mt-1 text-[10px] text-slate-400">
                         {room.doors.some(d => d.isMirrorPortal) && <span title="神殿鏡門">🪞</span>}
                         {room.puzzles.length > 0 && <span title="機關謎題">🧩</span>}
-                        {room.chests.some(c => c.type === 'shard') && <span title="鏡之碎片">💎</span>}
+                        {room.chests.some(c => c.type === 'shard') && <span title="稜鏡碎片">💎</span>}
                       </div>
                     )}
 

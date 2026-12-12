@@ -77,12 +77,12 @@ export const INITIAL_ROOMS: RoomData[] = [
       { id: 'vine_grove_1', x: 410, y: 140, w: 20, h: 80, type: 'vine', state: 'active' }
     ],
     chests: [
-      { id: 'chest_grove_tomato', x: 320, y: 160, w: 28, h: 26, type: 'tomato', opened: false }
+      { id: 'chest_grove_melon', x: 320, y: 160, w: 28, h: 26, type: 'melon', opened: false }
     ],
     enemies: [
-      { type: 'waddle', x: 200, y: 290 },
-      { type: 'blade_knight', x: 330, y: 170 }, // drops sword
-      { type: 'cutter_bird', x: 480, y: 120 }    // drops cutter
+      { type: 'pebble', x: 200, y: 290 },
+      { type: 'thorn_knight', x: 330, y: 170 }, // drops sword
+      { type: 'boomer_bird', x: 480, y: 120 }    // drops cutter
     ]
   },
   {
@@ -119,8 +119,8 @@ export const INITIAL_ROOMS: RoomData[] = [
       { id: 'chest_shard_1', x: 540, y: 280, w: 30, h: 28, type: 'shard', shardIndex: 0, opened: false }
     ],
     enemies: [
-      { type: 'waddle', x: 180, y: 290 },
-      { type: 'waddle', x: 340, y: 290 }
+      { type: 'pebble', x: 180, y: 290 },
+      { type: 'pebble', x: 340, y: 290 }
     ]
   },
 
@@ -196,7 +196,7 @@ export const INITIAL_ROOMS: RoomData[] = [
     ],
     enemies: [
       { type: 'flamer', x: 260, y: 200 },
-      { type: 'waddle', x: 150, y: 290 }
+      { type: 'pebble', x: 150, y: 290 }
     ]
   },
 
@@ -232,11 +232,11 @@ export const INITIAL_ROOMS: RoomData[] = [
       { id: 'ice_frost_block', x: 240, y: 190, w: 30, h: 60, type: 'ice_block', state: 'active' }
     ],
     chests: [
-      { id: 'chest_frost_tomato', x: 460, y: 110, w: 28, h: 26, type: 'tomato', opened: false }
+      { id: 'chest_frost_melon', x: 460, y: 110, w: 28, h: 26, type: 'melon', opened: false }
     ],
     enemies: [
       { type: 'flamer', x: 150, y: 230 }, // can get fire here if player lost it
-      { type: 'cutter_bird', x: 320, y: 160 }
+      { type: 'boomer_bird', x: 320, y: 160 }
     ]
   },
   {
@@ -267,8 +267,8 @@ export const INITIAL_ROOMS: RoomData[] = [
       { id: 'chest_shard_3', x: 530, y: 280, w: 30, h: 28, type: 'shard', shardIndex: 2, opened: false }
     ],
     enemies: [
-      { type: 'waddle', x: 220, y: 200 },
-      { type: 'cutter_bird', x: 380, y: 190 }
+      { type: 'pebble', x: 220, y: 200 },
+      { type: 'boomer_bird', x: 380, y: 190 }
     ]
   },
 
@@ -307,8 +307,8 @@ export const INITIAL_ROOMS: RoomData[] = [
       { id: 'chest_ruins_battery', x: 200, y: 190, w: 28, h: 26, type: 'battery', opened: false }
     ],
     enemies: [
-      { type: 'sparky', x: 190, y: 190 }, // drops Spark
-      { type: 'waddle', x: 310, y: 290 }
+      { type: 'volt_orb', x: 190, y: 190 }, // drops Spark
+      { type: 'pebble', x: 310, y: 290 }
     ]
   },
   {
@@ -339,8 +339,8 @@ export const INITIAL_ROOMS: RoomData[] = [
       { id: 'chest_shard_4', x: 530, y: 280, w: 30, h: 28, type: 'shard', shardIndex: 3, opened: false }
     ],
     enemies: [
-      { type: 'sparky', x: 150, y: 290 },
-      { type: 'sparky', x: 380, y: 290 }
+      { type: 'volt_orb', x: 150, y: 290 },
+      { type: 'volt_orb', x: 380, y: 290 }
     ]
   },
 
@@ -375,11 +375,11 @@ export const INITIAL_ROOMS: RoomData[] = [
       { id: 'gate_boulder_1', x: 490, y: 210, w: 24, h: 100, type: 'locked_gate', state: 'active' }
     ],
     chests: [
-      { id: 'chest_boulder_tomato', x: 210, y: 200, w: 28, h: 26, type: 'tomato', opened: false }
+      { id: 'chest_boulder_melon', x: 210, y: 200, w: 28, h: 26, type: 'melon', opened: false }
     ],
     enemies: [
-      { type: 'wood_bonker', x: 220, y: 200 }, // drops Hammer
-      { type: 'waddle', x: 360, y: 290 }
+      { type: 'log_brute', x: 220, y: 200 }, // drops Hammer
+      { type: 'pebble', x: 360, y: 290 }
     ]
   },
   {
@@ -411,7 +411,7 @@ export const INITIAL_ROOMS: RoomData[] = [
       { id: 'chest_shard_5', x: 540, y: 280, w: 30, h: 28, type: 'shard', shardIndex: 4, opened: false }
     ],
     enemies: [
-      { type: 'waddle', x: 180, y: 290 }
+      { type: 'pebble', x: 180, y: 290 }
     ]
   },
 
@@ -448,8 +448,8 @@ export const INITIAL_ROOMS: RoomData[] = [
       { id: 'chest_shadow_battery', x: 400, y: 160, w: 28, h: 26, type: 'battery', opened: false }
     ],
     enemies: [
-      { type: 'blade_knight', x: 200, y: 220 },
-      { type: 'wood_bonker', x: 410, y: 170 }
+      { type: 'thorn_knight', x: 200, y: 220 },
+      { type: 'log_brute', x: 410, y: 170 }
     ]
   },
   {
@@ -513,11 +513,11 @@ export const INITIAL_ROOMS: RoomData[] = [
     ],
     puzzles: [],
     chests: [
-      { id: 'chest_sky_tomato', x: 330, y: 170, w: 28, h: 26, type: 'tomato', opened: false }
+      { id: 'chest_sky_melon', x: 330, y: 170, w: 28, h: 26, type: 'melon', opened: false }
     ],
     enemies: [
-      { type: 'cutter_bird', x: 230, y: 220 },
-      { type: 'cutter_bird', x: 440, y: 230 }
+      { type: 'boomer_bird', x: 230, y: 220 },
+      { type: 'boomer_bird', x: 440, y: 230 }
     ]
   },
   {
@@ -550,8 +550,8 @@ export const INITIAL_ROOMS: RoomData[] = [
       { id: 'chest_shard_7', x: 540, y: 280, w: 30, h: 28, type: 'shard', shardIndex: 6, opened: false }
     ],
     enemies: [
-      { type: 'cutter_bird', x: 200, y: 190 },
-      { type: 'blade_knight', x: 400, y: 130 }
+      { type: 'boomer_bird', x: 200, y: 190 },
+      { type: 'thorn_knight', x: 400, y: 130 }
     ]
   },
 

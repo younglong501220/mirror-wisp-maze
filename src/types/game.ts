@@ -1,6 +1,6 @@
 export type AbilityType = 'normal' | 'sword' | 'fire' | 'hammer' | 'spark' | 'cutter';
 
-export type SpiritColor = 'pink' | 'yellow' | 'green' | 'blue';
+export type SpiritColor = 'violet' | 'yellow' | 'green' | 'blue';
 
 export interface AbilityInfo {
   id: AbilityType;
@@ -13,12 +13,12 @@ export interface AbilityInfo {
 }
 
 export type EnemyType = 
-  | 'waddle'       // basic walker, normal star
-  | 'blade_knight' // drops sword
+  | 'pebble'       // basic walker, normal star
+  | 'thorn_knight' // drops sword
   | 'flamer'       // drops fire
-  | 'sparky'       // drops spark
-  | 'wood_bonker'  // drops hammer
-  | 'cutter_bird'  // drops cutter
+  | 'volt_orb'       // drops spark
+  | 'log_brute'  // drops hammer
+  | 'boomer_bird'  // drops cutter
   | 'boss_golem'   // mini-boss
   | 'boss_shadow';  // final boss
 
@@ -71,7 +71,7 @@ export interface Chest {
   y: number;
   w: number;
   h: number;
-  type: 'battery' | 'tomato' | 'shard' | 'map';
+  type: 'battery' | 'melon' | 'shard' | 'map';
   opened: boolean;
   shardIndex?: number; // 0-7
 }
@@ -155,7 +155,7 @@ export interface IngameItem {
   y: number;
   vx: number;
   vy: number;
-  type: 'tomato' | 'battery' | 'apple' | 'shard';
+  type: 'melon' | 'battery' | 'apple' | 'shard';
   shardIndex?: number;
   life: number;
 }

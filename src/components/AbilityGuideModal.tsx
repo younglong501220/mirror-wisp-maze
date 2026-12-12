@@ -19,7 +19,7 @@ export const AbilityGuideModal: React.FC<AbilityGuideModalProps> = ({ onClose })
                 操作與複製能力指南 (Manual & Ability Guide)
               </h2>
               <p className="text-xs text-slate-400">
-                致敬《星之卡比 鏡之大迷宮》的核心機制與環境元素解謎矩陣
+                鏡界光靈的核心機制與環境元素解謎矩陣
               </p>
             </div>
           </div>
@@ -98,11 +98,11 @@ export const AbilityGuideModal: React.FC<AbilityGuideModalProps> = ({ onClose })
           <div>
             <h3 className="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
               <Phone className="w-4 h-4" />
-              星晶通訊器與 3 位分身隊友
+              星晶回音水晶與 3 位光靈夥伴
             </h3>
             <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 flex flex-col gap-2 text-xs">
               <div>
-                持有最高 3 格電量（🔋🔋🔋）。按 <span className="font-bold text-amber-300 font-mono">[C 鍵]</span> 撥通手機呼叫：
+                持有最高 3 格電量（🔋🔋🔋）。按 <span className="font-bold text-amber-300 font-mono">[C 鍵]</span> 撥通回音水晶呼叫：
               </div>
               <ul className="list-disc list-inside space-y-1 text-slate-300">
                 <li><span className="text-amber-400 font-semibold">烈焰光靈（黃）</span>：擅長火焰衝擊與近戰。</li>
@@ -110,7 +110,7 @@ export const AbilityGuideModal: React.FC<AbilityGuideModalProps> = ({ onClose })
                 <li><span className="text-cyan-400 font-semibold">巨槌光靈（藍）</span>：擅長重鎚砸擊地樁。</li>
                 <li><span className="text-pink-300 font-semibold">四人協力推石</span>：巨石需 4 位光靈共同發力推開！</li>
                 <li><span className="text-pink-300 font-semibold">四位一體壓板</span>：召喚隊友一同站上 4 處壓力板解除神廟封印！</li>
-                <li><span className="text-pink-300 font-semibold">口對口親吻分享食物</span>：拾取 M番茄或蘋果後與隊友接觸，即可互相補給體力！</li>
+                <li><span className="text-pink-300 font-semibold">光芒相連分享補給</span>：拾取 星星瓜或蘋果後與隊友接觸，即可互相補給體力！</li>
               </ul>
             </div>
           </div>

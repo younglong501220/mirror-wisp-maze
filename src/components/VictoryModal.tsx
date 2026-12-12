@@ -19,7 +19,7 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({ onRestart }) => {
         </h2>
 
         <p className="text-xs text-slate-300 leading-relaxed max-w-md">
-          恭喜你！在 3 位分身光靈的攜手協力下，你成功擊退了盤踞於暗影核心的混沌幻影，找回了所有散落的鏡之碎片，萬象稜鏡重現昔日的璀璨光芒！
+          恭喜你！在 3 位光靈夥伴的攜手協力下，你成功擊退了盤踞於暗影核心的混沌幻影，找回了所有散落的稜鏡碎片，萬象稜鏡重現昔日的璀璨光芒！
         </p>
 
         <div className="flex items-center justify-center gap-1.5 py-2">

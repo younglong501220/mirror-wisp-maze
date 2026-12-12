@@ -29,12 +29,12 @@ export class EnemyEntity {
     this.patrolRight = startX + 80;
 
     switch (type) {
-      case 'waddle':
+      case 'pebble':
         this.hp = 2;
         this.maxHp = 2;
         this.r = 13;
         break;
-      case 'blade_knight':
+      case 'thorn_knight':
         this.hp = 4;
         this.maxHp = 4;
         this.r = 15;
@@ -44,17 +44,17 @@ export class EnemyEntity {
         this.maxHp = 3;
         this.r = 14;
         break;
-      case 'sparky':
+      case 'volt_orb':
         this.hp = 3;
         this.maxHp = 3;
         this.r = 13;
         break;
-      case 'wood_bonker':
+      case 'log_brute':
         this.hp = 6;
         this.maxHp = 6;
         this.r = 18;
         break;
-      case 'cutter_bird':
+      case 'boomer_bird':
         this.hp = 3;
         this.maxHp = 3;
         this.r = 14;
@@ -74,11 +74,11 @@ export class EnemyEntity {
 
   public getDropAbility(): AbilityType | null {
     switch (this.type) {
-      case 'blade_knight': return 'sword';
+      case 'thorn_knight': return 'sword';
       case 'flamer': return 'fire';
-      case 'sparky': return 'spark';
-      case 'wood_bonker': return 'hammer';
-      case 'cutter_bird': return 'cutter';
+      case 'volt_orb': return 'spark';
+      case 'log_brute': return 'hammer';
+      case 'boomer_bird': return 'cutter';
       default: return null;
     }
   }
@@ -142,7 +142,7 @@ export class EnemyEntity {
     }
 
     // Flying cutter bird
-    if (this.type === 'cutter_bird') {
+    if (this.type === 'boomer_bird') {
       this.facing = playerX > this.x ? 1 : -1;
       this.y += Math.sin(this.actionTimer * 0.08) * 1.5;
       this.x += this.facing * 0.9;
@@ -159,11 +159,11 @@ export class EnemyEntity {
     }
 
     // Standard ground walkers
-    if (this.type === 'waddle') {
+    if (this.type === 'pebble') {
       this.vx = this.facing * 1.0;
       if (this.x < this.patrolLeft) { this.facing = 1; }
       if (this.x > this.patrolRight) { this.facing = -1; }
-    } else if (this.type === 'blade_knight') {
+    } else if (this.type === 'thorn_knight') {
       const dist = Math.abs(playerX - this.x);
       if (dist < 120) {
         this.facing = playerX > this.x ? 1 : -1;
@@ -182,14 +182,14 @@ export class EnemyEntity {
       }
       if (this.x < this.patrolLeft) this.facing = 1;
       if (this.x > this.patrolRight) this.facing = -1;
-    } else if (this.type === 'sparky') {
+    } else if (this.type === 'volt_orb') {
       if (this.grounded && this.actionTimer % 60 === 0) {
         this.vy = -4.5;
         this.vx = this.facing * 1.5;
       }
       if (this.x < this.patrolLeft) this.facing = 1;
       if (this.x > this.patrolRight) this.facing = -1;
-    } else if (this.type === 'wood_bonker') {
+    } else if (this.type === 'log_brute') {
       this.facing = playerX > this.x ? 1 : -1;
       if (this.actionTimer % 120 === 0 && this.grounded) {
         this.vy = -5.0;

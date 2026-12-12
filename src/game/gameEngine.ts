@@ -355,7 +355,7 @@ export class GameEngine {
         star.x -= dx * 0.22;
         star.y -= dy * 0.22;
         if (Math.hypot(dx, dy) < 18) {
-          p.mouthFull = 'waddle'; // dummy type
+          p.mouthFull = 'pebble'; // dummy type
           p.mouthFullAbility = star.ability;
           this.droppedStars.splice(i, 1);
           soundManager.playSwallow();
@@ -509,7 +509,7 @@ export class GameEngine {
       }
 
       // Gravity for non-bosses
-      if (e.type !== 'boss_shadow' && e.type !== 'cutter_bird') {
+      if (e.type !== 'boss_shadow' && e.type !== 'boomer_bird') {
         e.vy += 0.38;
         if (e.vy > 7) e.vy = 7;
         e.x += e.vx;
@@ -549,8 +549,8 @@ export class GameEngine {
       this.renderer.triggerShake(12);
       if (this.onVictory) this.onVictory();
     } else if (e.type === 'boss_golem') {
-      // Drop Maxim Tomato
-      this.spawnItem('tomato', e.x, e.y);
+      // Drop star melon
+      this.spawnItem('melon', e.x, e.y);
     } else if (Math.random() < 0.4) {
       this.spawnItem('apple', e.x, e.y);
     }
@@ -738,7 +738,7 @@ export class GameEngine {
 
         if (chest.type === 'battery') {
           p.addBattery(1);
-        } else if (chest.type === 'tomato') {
+        } else if (chest.type === 'melon') {
           p.heal(p.maxHp);
         } else if (chest.type === 'shard' && chest.shardIndex !== undefined) {
           this.collectedShards[chest.shardIndex] = true;
@@ -799,7 +799,7 @@ export class GameEngine {
 
       // Pick up item
       if (Math.hypot(p.x - item.x, p.y - item.y) < p.r + 12) {
-        if (item.type === 'tomato') {
+        if (item.type === 'melon') {
           p.heal(p.maxHp);
           soundManager.playItemGet();
         } else if (item.type === 'apple') {

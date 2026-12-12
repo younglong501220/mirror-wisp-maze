@@ -102,7 +102,7 @@ export default function App() {
             onClick={() => engine.callCompanions()}
             className="hover:text-slate-100 transition-colors"
           >
-            通訊呼叫分身
+            通訊呼叫夥伴
           </button>
         </nav>
 
@@ -146,13 +146,13 @@ export default function App() {
 
         {/* Clean Unboxed Footer Metadata (Anti-Pill Discipline) */}
         <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-slate-400">
-          <span>致敬《星之卡比 鏡之大迷宮》四大核心</span>
+          <span>鏡界光靈 四大核心</span>
           <span aria-hidden="true">·</span>
           <span>8 區域非線性銀河惡魔城迷宮</span>
           <span aria-hidden="true">·</span>
           <span>吸入與複製能力系統 (劍士/烈焰/重鎚/雷電/飛刃)</span>
           <span aria-hidden="true">·</span>
-          <span>星晶通訊器 (呼叫 3 位分身隊友)</span>
+          <span>星晶回音水晶 (呼叫 3 位光靈夥伴)</span>
           <span aria-hidden="true">·</span>
           <span>環境元素解謎 (砍蔓藤/融冰塊/砸地樁/充電)</span>
         </div>

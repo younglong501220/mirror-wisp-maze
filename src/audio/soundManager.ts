@@ -1,6 +1,6 @@
 /**
  * Web Audio API procedural sound synthesizer for "Echo of the Prism".
- * Pure zero-dependency retro chiptune audio & Kirby-style sound effects.
+ * Pure zero-dependency retro chiptune audio & sound effects (original).
  */
 
 class SoundManager {
@@ -309,7 +309,7 @@ class SoundManager {
     if (!this.ctx || !this.masterGain) return;
 
     const now = this.ctx.currentTime;
-    // Classic Kirby phone trill! (high twin tones pulsing)
+    // Echo crystal chime (high twin tones pulsing)
     const tones = [853, 941];
     tones.forEach(freq => {
       const osc = this.ctx!.createOscillator();
@@ -524,7 +524,7 @@ class SoundManager {
         { note: 523.25, dur: 0.5 }, { note: 493.88, dur: 0.5 }, { note: 440, dur: 1 }
       ];
     } else {
-      // Upbeat Kirby-style Adventure exploration
+      // Upbeat exploration theme
       notes = [
         { note: 523.25, dur: 0.5 }, { note: 587.33, dur: 0.5 }, { note: 659.25, dur: 0.5 }, { note: 783.99, dur: 0.5 },
         { note: 880.00, dur: 1 },   { note: 783.99, dur: 1 },

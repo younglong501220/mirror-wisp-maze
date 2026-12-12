@@ -81,7 +81,7 @@ export const SECTORS: SectorInfo[] = [
     subName: 'Prism Sanctuary',
     theme: 'sanctuary',
     primaryColor: '#8e44ad',
-    description: '鏡之大迷宮的樞紐，8 面鏡之神門拱衛著失落的萬象稜鏡。',
+    description: '稜鏡迷宮的樞紐，8 面稜鏡神門拱衛著失落的萬象稜鏡。',
     shardIndex: -1,
   },
   {
@@ -90,7 +90,7 @@ export const SECTORS: SectorInfo[] = [
     subName: 'Emerald Grove',
     theme: 'grove',
     primaryColor: '#27ae60',
-    description: '綠意盎然的藤蔓森林，藏有第一塊鏡之碎片。多處藤蔓需以劍刃割斷。',
+    description: '綠意盎然的藤蔓森林，藏有第一塊稜鏡碎片。多處藤蔓需以劍刃割斷。',
     shardIndex: 0,
   },
   {
@@ -153,7 +153,7 @@ export const SECTORS: SectorInfo[] = [
     subName: 'Prism Core',
     theme: 'core',
     primaryColor: '#e056fd',
-    description: '最終之所。集齊 8 塊鏡之碎片方能重鑄萬象神鏡，迎戰暗影核心！',
+    description: '最終之所。集齊 8 塊稜鏡碎片方能重鑄萬象神鏡，迎戰暗影核心！',
     shardIndex: 7,
   },
 ];

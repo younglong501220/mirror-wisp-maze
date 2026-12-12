@@ -55,7 +55,7 @@ export const HUD: React.FC<HUDProps> = ({
           <div className="flex flex-col border-l border-slate-700/80 pl-4">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-300">
               <BatteryCharging className="w-3.5 h-3.5 text-amber-400" />
-              <span>通訊器電量</span>
+              <span>回音水晶電量</span>
               <span className="font-mono text-slate-300">
                 {p.battery}/{p.maxBattery}
               </span>

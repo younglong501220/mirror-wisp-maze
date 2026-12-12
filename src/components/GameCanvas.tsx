@@ -156,7 +156,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ engine, onOpenMap, onOpe
           <button
             onClick={() => engine.callCompanions()}
             className="flex items-center gap-1.5 px-3 py-2 bg-amber-500/20 hover:bg-amber-500/30 active:scale-95 border border-amber-500/50 rounded-lg text-amber-300 text-xs font-semibold shadow transition-all"
-            title="星晶通訊器：呼叫 3 位分身隊友支援 (快捷鍵 C)"
+            title="星晶回音水晶：呼叫 3 位光靈夥伴支援 (快捷鍵 C)"
           >
             <Phone className="w-4 h-4 text-amber-400" />
             <span>通訊呼叫 [C]</span>
