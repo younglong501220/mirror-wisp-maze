@@ -1,3 +1,4 @@
+import { gamePause } from '../pauseControl';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { GameEngine } from '../game/gameEngine';
 import { CANVAS_WIDTH, CANVAS_HEIGHT } from '../game/constants';
@@ -52,7 +53,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ engine, onOpenMap, onOpe
     let animId: number;
 
     const loop = () => {
-      engine.update();
+      // 暫停中只畫面、不更新
+      if (!gamePause.isPaused()) engine.update();
 
       const canvas = canvasRef.current;
       if (canvas) {

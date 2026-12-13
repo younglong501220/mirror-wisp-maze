@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { gamePause } from './pauseControl';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { GameEngine } from './game/gameEngine';
 import { GameCanvas } from './components/GameCanvas';
@@ -32,6 +33,19 @@ export default function App() {
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [isVictory, setIsVictory] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  // 地圖、說明或過關畫面打開時不能暫停（Esc 留給關閉視窗用）
+  const pauseBlockedRef = useRef(false);
+  pauseBlockedRef.current = isMapOpen || isGuideOpen || isVictory;
+  useEffect(
+    () =>
+      gamePause.mount({
+        container: document.querySelector('canvas')?.parentElement ?? null,
+        top: 14,
+        right: 14,
+        canPause: () => !pauseBlockedRef.current,
+      }),
+    [],
+  );
 
   // 自動存檔：每 5 秒、切到背景或關閉分頁時
   useEffect(() => startAutoSave(() => {
