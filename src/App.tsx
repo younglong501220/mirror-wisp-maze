@@ -69,7 +69,7 @@ export default function App() {
       {/* Top Bar Contract: 3 zones */}
       <header className="flex items-center justify-between px-6 py-3.5 border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40">
         {/* Zone 1: Single text element wordmark */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <span className="text-base font-bold tracking-tight text-slate-100">
             鏡界光靈：碎片迷宮
           </span>

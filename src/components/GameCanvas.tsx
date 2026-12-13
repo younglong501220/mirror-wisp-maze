@@ -108,7 +108,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ engine, onOpenMap, onOpe
       </div>
 
       {/* Onscreen Touch & Gamepad Controls for Mobile/Tablet or Quick Click */}
-      <div className="w-full max-w-[840px] mt-3 px-2 flex items-center justify-between gap-4">
+      <div className="w-full max-w-[840px] mt-3 px-2 flex items-center justify-between gap-4 flex-wrap gap-y-2">
         {/* D-Pad */}
         <div className="flex items-center gap-1.5">
           <button

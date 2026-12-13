@@ -26,7 +26,7 @@ export const HUD: React.FC<HUDProps> = ({
   return (
     <div className="w-full max-w-5xl mx-auto mb-2 px-2 flex flex-col gap-2">
       {/* Top HUD Bar */}
-      <div className="flex items-center justify-between bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2 shadow-lg backdrop-blur-md">
+      <div className="flex items-center justify-between bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2 shadow-lg backdrop-blur-md flex-wrap gap-y-2">
         {/* Left: Player Life & Battery */}
         <div className="flex items-center gap-5">
           {/* Health Gauge */}
@@ -78,7 +78,7 @@ export const HUD: React.FC<HUDProps> = ({
         </div>
 
         {/* Center: Current Copy Ability */}
-        <div className="flex items-center gap-3 bg-slate-800/60 border border-slate-700/60 rounded-lg px-3 py-1.5">
+        <div className="flex items-center gap-3 bg-slate-800/60 border border-slate-700/60 rounded-lg px-3 py-1.5 flex-wrap">
           <div className="w-8 h-8 rounded-md bg-slate-700/80 border border-slate-600 flex items-center justify-center text-lg shadow-inner">
             {abilityInfo.icon}
           </div>
@@ -89,7 +89,7 @@ export const HUD: React.FC<HUDProps> = ({
         </div>
 
         {/* Right: Master Mirror 8-Shard Jewel & Utility Buttons */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 flex-wrap">
           {/* Shards Progress */}
           <div className="flex flex-col items-end">
             <div className="text-[11px] text-slate-400">萬象稜鏡碎片</div>
