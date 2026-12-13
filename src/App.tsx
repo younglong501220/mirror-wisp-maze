@@ -11,12 +11,18 @@ import { WorldMapModal } from './components/WorldMapModal';
 import { AbilityGuideModal } from './components/AbilityGuideModal';
 import { VictoryModal } from './components/VictoryModal';
 import { soundManager } from './audio/soundManager';
+import { readSave, writeSave, clearSave, startAutoSave, showSaveToast } from './saveGame';
+
+const SAVE_KEY = 'mirror-wisp-maze-save-v1';
 import { Compass, BookOpen, RotateCcw, Volume2, VolumeX, Sparkles } from 'lucide-react';
 
 export default function App() {
   const engineRef = useRef<GameEngine | null>(null);
   if (!engineRef.current) {
     engineRef.current = new GameEngine();
+    if (engineRef.current.applySaveData(readSave(SAVE_KEY))) {
+      showSaveToast('已讀取上次的進度');
+    }
   }
   const engine = engineRef.current;
 
@@ -26,6 +32,11 @@ export default function App() {
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [isVictory, setIsVictory] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+
+  // 自動存檔：每 5 秒、切到背景或關閉分頁時
+  useEffect(() => startAutoSave(() => {
+    if (engineRef.current) writeSave(SAVE_KEY, engineRef.current.toSaveData());
+  }), []);
 
   // Bind engine event listeners
   useEffect(() => {
@@ -57,6 +68,7 @@ export default function App() {
   }, []);
 
   const handleRestart = useCallback(() => {
+    clearSave(SAVE_KEY);
     engineRef.current = new GameEngine();
     setIsVictory(false);
     setIsMapOpen(false);

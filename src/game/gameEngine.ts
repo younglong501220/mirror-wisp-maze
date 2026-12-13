@@ -115,6 +115,13 @@ export class GameEngine {
       return;
     }
 
+    this.summonSpirits();
+    soundManager.playWarp();
+    this.spawnSparkleParticles(this.player.x, this.player.y, 20, '#f1c40f');
+    if (this.onStateChange) this.onStateChange();
+  }
+
+  private summonSpirits() {
     // Summon 3 clone spirits (Flare, Leaf, Wave)
     const flare = new CompanionEntity(
       'comp_flare',
@@ -142,9 +149,43 @@ export class GameEngine {
     );
 
     this.companions = [flare, leaf, wave];
-    soundManager.playWarp();
-    this.spawnSparkleParticles(this.player.x, this.player.y, 20, '#f1c40f');
-    if (this.onStateChange) this.onStateChange();
+  }
+  /** 存檔資料：房間狀態（機關、寶箱、閘門）、已探索房間、碎片、玩家位置與能力、是否已召喚夥伴 */
+  public toSaveData() {
+    const p = this.player;
+    return {
+      v: 1,
+      rooms: Array.from(this.rooms.values()),
+      currentRoomId: this.currentRoomId,
+      visited: Array.from(this.visitedRoomIds),
+      shards: this.collectedShards,
+      player: {
+        x: p.x, y: p.y, facing: p.facing, hp: p.hp, maxHp: p.maxHp, battery: p.battery, maxBattery: p.maxBattery,
+        ability: p.ability, mouthFull: p.mouthFull, mouthFullAbility: p.mouthFullAbility,
+      },
+      companions: this.companions.length > 0,
+    };
+  }
+
+  /** 讀取存檔；格式不符就回傳 false，維持新遊戲 */
+  public applySaveData(d: ReturnType<GameEngine['toSaveData']> | null): boolean {
+    if (!d || d.v !== 1 || !Array.isArray(d.rooms) || !d.rooms.length) return false;
+    const rooms = new Map<string, RoomData>();
+    d.rooms.forEach((r) => rooms.set(r.id, r));
+    if (!rooms.has(d.currentRoomId)) return false;
+    this.rooms = rooms;
+    this.visitedRoomIds = new Set(d.visited);
+    this.collectedShards = d.shards;
+    const p = this.player;
+    Object.assign(p, {
+      hp: d.player.hp, maxHp: d.player.maxHp, battery: d.player.battery, maxBattery: d.player.maxBattery,
+      ability: d.player.ability, mouthFull: d.player.mouthFull, mouthFullAbility: d.player.mouthFullAbility,
+      facing: d.player.facing,
+    });
+    this.companions = [];
+    if (d.companions) this.summonSpirits();
+    this.loadRoom(d.currentRoomId, d.player.x, d.player.y);
+    return true;
   }
 
   public dropCurrentAbility() {
