@@ -1,6 +1,0 @@
-{
-  "name": "鏡界光靈：碎片迷宮 (Echo of the Prism)",
-  "description": "原創銀河惡魔城橫向捲軸冒險：光靈吸入敵人並複製能力、用回音水晶呼叫 3 位光靈夥伴、環境元素解謎，探索 8 大稜鏡碎片領域。",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
